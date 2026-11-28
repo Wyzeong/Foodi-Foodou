@@ -1,5 +1,5 @@
 import { icon } from "../icons.js";
-import { getRecipe, deleteRecipe } from "../db.js";
+import { getRecipe, deleteRecipe, RECIPE_CATEGORIES } from "../db.js";
 import { escapeHTML, confirmSheet, toast, pluralizeUnit } from "../ui.js";
 
 export async function renderRecipeDetail(main, { navigate, params, back }) {
@@ -11,18 +11,20 @@ export async function renderRecipeDetail(main, { navigate, params, back }) {
   }
 
   const hasImage = !!recipe.image;
+  const catObj = RECIPE_CATEGORIES.find((c) => c.key === recipe.category);
+  const categoryName = catObj ? catObj.label : "";
 
   main.innerHTML = `
     ${
       hasImage
-        ? `<div class="recipe-photo-tape">
-            <span class="tape"></span>
-            <div class="frame"><img src="${recipe.image}" alt=""></div>
-          </div>`
+        ? `<div class="recipe-photo"><img src="${recipe.image}" alt=""></div>`
         : ""
     }
 
-    <h1 class="manuscript-title" style="text-align:center;">${escapeHTML(recipe.title)}</h1>
+    <div class="recipe-heading">
+      ${categoryName ? `<span class="hand">${escapeHTML(categoryName)}</span>` : ""}
+      <h1 class="manuscript-title">${escapeHTML(recipe.title)}</h1>
+    </div>
 
     ${
       recipe.tags && recipe.tags.length

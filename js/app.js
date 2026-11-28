@@ -70,7 +70,7 @@ async function render(page, params) {
   try {
     switch (page) {
       case "home":
-        renderHome(mainEl, ctx);
+        await renderHome(mainEl, ctx);
         break;
       case "week":
         await renderWeek(mainEl, ctx);
@@ -88,7 +88,7 @@ async function render(page, params) {
         await renderSettings(mainEl, ctx);
         break;
       default:
-        renderHome(mainEl, ctx);
+        await renderHome(mainEl, ctx);
     }
   } catch (err) {
     console.error(err);

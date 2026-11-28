@@ -1,14 +1,33 @@
 /* =========================================================
-   MonCarnet — thème "cosy tricoté".
-   Inspiré d'un carnet relié en laine bordeaux, écusson en
-   toile crème brodé, points de couture, bois chaleureux.
-   Variables posées une seule fois ici. Polices système
-   uniquement pour l'interface (contrainte 100% offline) ;
-   deux polices manuscrites sont embarquées localement
-   (fichiers dans /fonts, licence SIL Open Font License)
-   uniquement pour l'affichage "page de livre" des recettes.
+   Foodi-Foodou — "Livre de Recettes" (carnet de famille).
+   Une application moderne qui se feuillette comme un vieux
+   livre de cuisine : papier crème légèrement texturé, titres
+   en serif (Playfair Display), texte Lato, petites annotations
+   manuscrites (Caveat), icônes fines brun foncé, photos
+   généreuses. Aucun dégradé, aucun effet verre ni néon.
+   Variables posées une seule fois ici. Polices embarquées
+   localement dans /fonts (SIL Open Font License) : 100% offline.
    ========================================================= */
 
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/Lato-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 @font-face {
   font-family: "Caveat";
   src: url("../fonts/Caveat-SemiBold.woff2") format("woff2");
@@ -21,34 +40,27 @@
   font-weight: 700;
   font-display: swap;
 }
-@font-face {
-  font-family: "PatrickHand";
-  src: url("../fonts/PatrickHand-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
 
 :root {
-  /* Couleurs */
-  --color-bg: #F4E9D8;            /* lin/bois clair chaleureux */
-  --color-bg-alt: #EADCC3;        /* variante un peu plus soutenue */
-  --color-surface: #FBF3E4;       /* écusson en toile crème */
-  --color-ink: #3B2A1E;           /* brun encre, chaleureux */
-  --color-ink-muted: #8A7358;     /* brun doux pour texte secondaire */
-  --color-primary: #8C3A34;       /* rouge bordeaux tricoté (identité) */
-  --color-primary-dark: #6B2A26;
-  --color-accent: #C9974F;        /* ficelle jute / moutarde (accent unique) */
-  --color-accent-dark: #A87A38;
-  --color-line: #B08D5B;          /* fil de couture brun-doré */
-  --color-danger: #A8452F;        /* brique, pour suppr/erreurs */
-  --color-today: #F3DCC0;         /* surbrillance jour actuel, ton chaud */
+  /* Palette "Livre de Recettes" */
+  --color-bg: #F7EBDD;            /* crème : fond du papier */
+  --color-bg-alt: #EFD9BF;        /* crème foncé (zones en retrait) */
+  --color-sand: #E8C9A6;          /* sable */
+  --color-surface: #FCF6EC;       /* page claire (cartes, champs) */
+  --color-ink: #49291D;           /* brun : texte et icônes */
+  --color-ink-muted: #7B5B49;     /* brun doux : texte secondaire */
+  --color-primary: #A65D35;       /* terracotta : action principale */
+  --color-primary-dark: #8A4A28;
+  --color-accent: #65734D;        /* sauge : accent secondaire */
+  --color-accent-dark: #4F5B3B;
+  --color-line: #D9BE9E;          /* filet de papier */
+  --color-danger: #9B3B2A;
+  --color-today: #F1DFC6;         /* jour actuel du menu */
 
-  /* Typographie — piles système uniquement pour l'interface (offline garanti) */
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  /* Polices manuscrites embarquées, réservées à la page "livre" des recettes */
-  --font-manuscript-title: "Caveat", var(--font-display);
-  --font-manuscript-body: "PatrickHand", var(--font-body);
+  /* Typographie */
+  --font-display: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
 
   /* Échelle */
   --space-1: 4px;
@@ -59,16 +71,20 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 22px;
+  /* Coins légèrement arrondis */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
 
-  --shadow-card: 0 3px 12px rgba(59, 42, 30, 0.16);
-  --shadow-pop: 0 10px 30px rgba(59, 42, 30, 0.28);
+  --shadow-card: 0 1px 3px rgba(73, 41, 29, 0.10), 0 2px 8px rgba(73, 41, 29, 0.06);
+  --shadow-pop: 0 6px 22px rgba(73, 41, 29, 0.22);
+
+  /* Texture papier : bruit très discret, intégré (aucune image externe) */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .16 0 0 0 0 .11 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --bottom-nav-height: 60px;
+  --bottom-nav-height: 62px;
 }
 
 * { box-sizing: border-box; }
@@ -81,26 +97,27 @@ html, body {
 }
 
 body {
-  /* Texture de fond "tricot" très discrète : fines rayures diagonales sur le lin */
   background-color: var(--color-bg);
-  background-image:
-    repeating-linear-gradient(135deg, rgba(140, 58, 52, 0.035) 0px, rgba(140, 58, 52, 0.035) 2px, transparent 2px, transparent 10px);
+  background-image: var(--paper-texture);
   color: var(--color-ink);
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
-input, textarea {
+input, textarea, select {
   user-select: text;
   -webkit-user-select: text;
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  color: var(--color-primary-dark);
+  font-weight: 600;
+  color: var(--color-ink);
   margin: 0 0 var(--space-2) 0;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 button {
@@ -118,51 +135,56 @@ a { color: inherit; text-decoration: none; }
    plus spécifiques (.icon-btn svg, .fab svg, etc.) continuent de primer. */
 svg { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; }
 
+/* Annotation manuscrite (petite note dans la marge) */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
 #app {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-/* ---------- En-tête commun (ruban tricoté) ---------- */
+/* ---------- En-tête commun ---------- */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding: calc(var(--space-3) + var(--safe-top)) var(--space-4) var(--space-3);
-  background-color: var(--color-primary);
-  background-image: repeating-linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 3px,
-    transparent 3px, transparent 9px
-  );
-  color: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  border-bottom: 3px dashed rgba(251, 243, 228, 0.35);
+  background-color: var(--color-bg);
+  background-image: var(--paper-texture);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .app-header h1 {
-  color: var(--color-surface);
-  font-size: 1.2rem;
+  color: var(--color-ink);
+  font-size: 1.3rem;
+  font-weight: 600;
   flex: 1;
   margin: 0;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--color-surface);
+  color: var(--color-ink);
   flex-shrink: 0;
 }
-.icon-btn:active { background: rgba(255,255,255,0.18); }
+.icon-btn:active { background: rgba(73, 41, 29, 0.10); }
 .icon-btn svg { width: 22px; height: 22px; }
 
 /* Bouton retour visible — nécessaire sur iOS où il n'y a pas de
@@ -172,7 +194,7 @@ svg { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; 
 main {
   flex: 1;
   padding: var(--space-4) var(--space-4) calc(var(--bottom-nav-height) + var(--space-7) + var(--safe-bottom));
-  max-width: 640px;
+  max-width: 680px;
   width: 100%;
   margin: 0 auto;
 }
@@ -185,15 +207,10 @@ main {
   bottom: 0;
   z-index: 50;
   display: flex;
-  background: var(--color-primary);
-  background-image: repeating-linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 3px,
-    transparent 3px, transparent 9px
-  );
-  border-top: 3px dashed rgba(251, 243, 228, 0.35);
+  background-color: var(--color-bg);
+  background-image: var(--paper-texture);
+  border-top: 1px solid var(--color-line);
   padding-bottom: var(--safe-bottom);
-  box-shadow: 0 -4px 14px rgba(59, 42, 30, 0.25);
 }
 .bottom-nav-btn {
   flex: 1;
@@ -204,57 +221,175 @@ main {
   gap: 3px;
   padding: 8px 4px 7px;
   height: var(--bottom-nav-height);
-  color: rgba(251, 243, 228, 0.65);
-  font-size: 0.68rem;
-  font-weight: 600;
-}
-.bottom-nav-btn svg { width: 21px; height: 21px; }
-.bottom-nav-btn.active { color: var(--color-surface); }
-.bottom-nav-btn.active svg { color: var(--color-accent); }
-.bottom-nav-btn:active { background: rgba(255, 255, 255, 0.08); }
-
-/* ---------- Accueil : écusson brodé façon "RECETTES" ---------- */
-.home-hero {
-  text-align: center;
-  padding: var(--space-5) 0 var(--space-5);
-}
-.home-hero .patch {
-  display: inline-block;
-  background: var(--color-surface);
-  border: 3px dashed var(--color-line);
-  border-radius: 16px;
-  padding: var(--space-4) var(--space-5);
-  box-shadow: var(--shadow-card);
+  color: var(--color-ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   position: relative;
 }
-.home-hero .patch-icon {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  color: var(--color-primary);
-  margin-bottom: var(--space-1);
+.bottom-nav-btn svg { width: 23px; height: 23px; }
+.bottom-nav-btn.active { color: var(--color-primary); }
+.bottom-nav-btn.active::before {
+  /* petit signet en haut de l'onglet actif */
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 26px;
+  height: 3px;
+  margin-left: -13px;
+  border-radius: 0 0 3px 3px;
+  background: var(--color-primary);
 }
-.home-hero .patch-icon svg { width: 100%; height: 100%; }
+.bottom-nav-btn:active { background: rgba(73, 41, 29, 0.06); }
+
+/* ---------- Accueil ---------- */
+.home-hero {
+  text-align: center;
+  padding: var(--space-4) 0 var(--space-4);
+  position: relative;
+}
+.home-hero .doodle-herb {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-1);
+  color: var(--color-accent);
+}
+.home-hero .doodle-herb svg { width: 100%; height: 100%; }
+.home-hero h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
 .home-hero .stamp {
   display: block;
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--color-primary);
+  margin-top: 2px;
+}
+.home-hero .rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--color-line);
+}
+.home-hero .rule::before,
+.home-hero .rule::after {
+  content: "";
+  height: 1px;
+  width: 72px;
+  background: var(--color-line);
+}
+.home-hero .rule svg { width: 18px; height: 18px; color: var(--color-primary); }
+
+.home-search {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+.home-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
   color: var(--color-ink-muted);
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  margin-top: var(--space-1);
+  pointer-events: none;
 }
-.home-hero h1 {
-  font-size: 1.7rem;
-  color: var(--color-primary-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 2px 0 0;
+.home-search input {
+  width: 100%;
+  padding: 13px 14px 13px 44px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
 }
+.home-search input::placeholder { color: var(--color-ink-muted); opacity: 0.8; }
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-3);
+}
+.section-heading h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.section-heading .hand { font-size: 1.2rem; }
+
+.home-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-2);
+}
+.home-cat {
+  padding: 11px 8px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--color-ink);
+  text-align: center;
+}
+.home-cat:active { background: var(--color-sand); }
+
+.feature-row {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding: 2px 2px var(--space-3);
+  margin: 0 calc(var(--space-4) * -1);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--space-4);
+  scrollbar-width: none;
+}
+.feature-row::-webkit-scrollbar { display: none; }
+.feature-card {
+  flex: 0 0 72%;
+  max-width: 300px;
+  scroll-snap-align: start;
+  text-align: left;
+  background: var(--color-surface);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.feature-card .photo {
+  aspect-ratio: 4/3;
+  background: var(--color-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-muted);
+  overflow: hidden;
+}
+.feature-card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feature-card .photo svg { width: 38%; height: 38%; color: var(--color-primary); opacity: 0.8; }
+.feature-card .info { padding: var(--space-3) var(--space-3) var(--space-4); }
+.feature-card h3 { font-size: 1.1rem; margin: 0 0 2px; }
+.feature-card .meta { font-size: 0.82rem; color: var(--color-ink-muted); }
 
 .tile-grid {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .tile {
@@ -262,17 +397,16 @@ main {
   align-items: center;
   gap: var(--space-4);
   background: var(--color-surface);
-  border: 2px dashed var(--color-line);
-  border-left: 7px solid var(--color-primary);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-m);
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-4);
   box-shadow: var(--shadow-card);
   text-align: left;
   width: 100%;
 }
-.tile:active { transform: scale(0.98); }
+.tile:active { background: var(--color-bg-alt); }
 .tile .tile-icon {
-  width: 46px; height: 46px;
+  width: 38px; height: 38px;
   flex-shrink: 0;
   color: var(--color-primary);
 }
@@ -284,7 +418,7 @@ main {
 .tile .tile-text p {
   margin: 0;
   color: var(--color-ink-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 /* ---------- Semaine (calendrier hebdo) ---------- */
@@ -308,7 +442,7 @@ main {
   display: flex;
   align-items: stretch;
   background: var(--color-surface);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-m);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -322,7 +456,7 @@ main {
   align-items: center;
   justify-content: center;
   padding: var(--space-3);
-  border-right: 2px dashed var(--color-line);
+  border-right: 1px solid var(--color-line);
 }
 .day-date .dow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-muted); }
 .day-date .num { font-family: var(--font-display); font-size: 1.4rem; color: var(--color-primary-dark); }
@@ -342,7 +476,7 @@ main {
   width: 100%;
   text-align: left;
 }
-.meal-row + .meal-row { border-top: 1px dashed var(--color-line); }
+.meal-row + .meal-row { border-top: 1px solid var(--color-line); }
 .meal-row .meal-label {
   font-size: 0.65rem;
   text-transform: uppercase;
@@ -397,7 +531,7 @@ main {
   min-width: 140px;
   padding: 10px var(--space-3);
   border-radius: var(--radius-s);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   background: var(--color-surface);
   font-size: 0.95rem;
   color: var(--color-ink);
@@ -417,7 +551,7 @@ main {
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--color-surface);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   font-size: 0.82rem;
   color: var(--color-ink-muted);
   white-space: nowrap;
@@ -438,7 +572,7 @@ main {
 }
 .recipe-card {
   background: var(--color-surface);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-m);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -454,7 +588,7 @@ main {
   justify-content: center;
   color: var(--color-ink-muted);
   overflow: hidden;
-  border-bottom: 2px dashed var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 .recipe-card .thumb svg { width: 36%; height: 36%; }
 .recipe-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -473,92 +607,59 @@ main {
   padding: var(--space-7) var(--space-4);
   color: var(--color-ink-muted);
 }
-.empty-state svg { width: 64px; height: 64px; color: var(--color-line); margin-bottom: var(--space-3); }
+.empty-state svg { width: 64px; height: 64px; color: var(--color-accent); margin-bottom: var(--space-3); }
 
-/* ---------- Fiche recette : page de livre manuscrite ---------- */
-.recipe-photo-tape {
-  position: relative;
-  max-width: 340px;
-  margin: 0 auto var(--space-6);
-  transform: rotate(-2deg);
-}
-.recipe-photo-tape .frame {
-  aspect-ratio: 4/3;
-  background: var(--color-surface);
-  border: 8px solid var(--color-surface);
-  border-bottom-width: 28px;
-  box-shadow: var(--shadow-pop);
+/* ---------- Fiche recette : page de livre ---------- */
+.recipe-photo {
+  max-width: 560px;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-m);
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-ink-muted);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-line);
+  background: var(--color-sand);
 }
-.recipe-photo-tape .frame img { width: 100%; height: 100%; object-fit: cover; }
-.recipe-photo-tape .tape {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  width: 90px;
-  height: 28px;
-  background: rgba(201, 151, 79, 0.55);
-  box-shadow: 0 2px 4px rgba(59,42,30,0.2);
+.recipe-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+.recipe-heading { text-align: center; margin-bottom: var(--space-3); }
+.recipe-heading .hand { display: block; font-size: 1.3rem; color: var(--color-primary); margin-bottom: 2px; }
+.manuscript-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin: 0;
 }
 
-.book-spread {
-  position: relative;
-}
+.book-spread { position: relative; }
 
 .manuscript-page {
-  background-color: #F8EFDE;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px, transparent 30px,
-    rgba(140, 58, 52, 0.09) 30px, rgba(140, 58, 52, 0.09) 31px
-  );
-  border: 1px solid rgba(59, 42, 30, 0.18);
-  border-radius: 4px 16px 16px 4px;
+  background-color: var(--color-surface);
+  background-image: var(--paper-texture);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-s);
   box-shadow: var(--shadow-card);
   position: relative;
-  padding: var(--space-5) var(--space-4) var(--space-5) 40px;
+  padding: var(--space-5) var(--space-4);
   margin-bottom: var(--space-4);
-}
-.manuscript-page::before {
-  /* filet rouge de marge, façon cahier d'écolier */
-  content: "";
-  position: absolute;
-  left: 26px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(168, 69, 47, 0.3);
-}
-
-.manuscript-title {
-  font-family: var(--font-manuscript-title);
-  font-weight: 700;
-  font-size: 2.5rem;
-  line-height: 1.05;
-  color: var(--color-primary-dark);
-  transform: rotate(-1deg);
-  margin: 0 0 var(--space-2);
 }
 
 .manuscript-section-title {
-  font-family: var(--font-manuscript-title);
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: var(--color-accent-dark);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  color: var(--color-primary);
   margin: 0 0 var(--space-3);
-  display: inline-block;
-  transform: rotate(-0.5deg);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .manuscript-body, .manuscript-body li {
-  font-family: var(--font-manuscript-body);
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.55;
   color: var(--color-ink);
 }
 
@@ -569,34 +670,42 @@ main {
 .ingredient-list li {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: var(--space-3);
-  padding: 6px 0;
-  border-bottom: 1px dotted rgba(59, 42, 30, 0.25);
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--color-line);
 }
-.ingredient-list li:nth-child(even) { transform: rotate(0.25deg); }
-.ingredient-list li:nth-child(odd) { transform: rotate(-0.2deg); }
-.ingredient-list li .qty { color: var(--color-primary-dark); flex-shrink: 0; margin-left: var(--space-3); white-space: nowrap; }
+.ingredient-list li:last-child { border-bottom: none; }
+.ingredient-list li .qty {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-left: var(--space-3);
+  white-space: nowrap;
+}
 
 .step-list li {
   display: flex;
-  gap: var(--space-2);
-  padding: 7px 0;
+  gap: var(--space-3);
+  padding: 8px 0;
   align-items: baseline;
 }
-.step-list li:nth-child(even) { transform: rotate(0.2deg); }
-.step-list li:nth-child(odd) { transform: rotate(-0.25deg); }
 .step-list .step-bullet {
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
   font-size: 1.3em;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .manuscript-note {
-  font-family: var(--font-manuscript-body);
-  font-size: 1.05rem;
-  color: var(--color-ink-muted);
-  font-style: italic;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--color-accent-dark);
 }
 
 .tag-row {
@@ -606,23 +715,25 @@ main {
   margin-bottom: var(--space-4);
 }
 .tag {
-  padding: 4px 12px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background: var(--color-bg-alt);
-  border: 1px dashed var(--color-line);
-  color: var(--color-primary-dark);
-  font-size: 0.78rem;
-  font-weight: 600;
+  background: var(--color-sand);
+  border: 1px solid transparent;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 /* Titre de section générique (Paramètres, etc. — hors page manuscrite) */
 .section-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-primary);
   margin: var(--space-5) 0 var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 3px dashed var(--color-accent);
-  display: inline-block;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-line);
+  display: block;
 }
 
 /* Livre ouvert sur tablette/desktop large : deux pages côte à côte */
@@ -633,25 +744,19 @@ main {
     gap: 0;
     align-items: stretch;
   }
+  /* pli central discret (un simple filet, pas d'ombre dégradée) */
   .book-spread::before {
     content: "";
     position: absolute;
-    top: 0; bottom: 0;
+    top: 6px; bottom: 6px;
     left: 50%;
-    width: 44px;
-    margin-left: -22px;
-    background: linear-gradient(to right, rgba(59,42,30,0.14), transparent 45%, transparent 55%, rgba(59,42,30,0.14));
-    pointer-events: none;
+    width: 1px;
+    background: var(--color-line);
     z-index: 2;
+    pointer-events: none;
   }
-  .book-spread .manuscript-page.page-left {
-    border-radius: 16px 4px 4px 16px;
-    margin-right: 0;
-  }
-  .book-spread .manuscript-page.page-right {
-    border-radius: 4px 16px 16px 4px;
-    margin-left: 0;
-  }
+  .book-spread .manuscript-page.page-left { border-radius: var(--radius-m) 2px 2px var(--radius-m); margin-right: 0; border-right: none; }
+  .book-spread .manuscript-page.page-right { border-radius: 2px var(--radius-m) var(--radius-m) 2px; margin-left: 0; border-left: none; }
 }
 
 
@@ -668,7 +773,7 @@ main {
   width: 100%;
   padding: 10px var(--space-3);
   border-radius: var(--radius-s);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   background: var(--color-surface);
   font-family: inherit;
   font-size: 0.98rem;
@@ -703,21 +808,22 @@ main {
 
 .tab-row {
   display: flex;
-  border-bottom: 3px dashed var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   margin-bottom: var(--space-4);
 }
 .tab-btn {
   flex: 1;
+  font-family: var(--font-body);
   padding: var(--space-3);
   text-align: center;
   color: var(--color-ink-muted);
   font-weight: 600;
   font-size: 0.9rem;
   border-bottom: 3px solid transparent;
-  margin-bottom: -3px;
+  margin-bottom: -1px;
 }
 .tab-btn.active {
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
 .tab-panel { display: none; }
@@ -731,14 +837,15 @@ main {
   gap: var(--space-2);
   padding: 12px var(--space-5);
   border-radius: var(--radius-s);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
 }
 .btn-primary { background: var(--color-primary); color: var(--color-surface); }
 .btn-primary:active { background: var(--color-primary-dark); }
-.btn-accent { background: var(--color-accent); color: var(--color-primary-dark); }
-.btn-outline { background: var(--color-surface); border: 2px dashed var(--color-line); color: var(--color-ink); }
-.btn-danger { background: var(--color-surface); color: var(--color-danger); border: 2px dashed var(--color-danger); }
+.btn-accent { background: var(--color-accent); color: var(--color-surface); }
+.btn-outline { background: var(--color-surface); border: 1px solid var(--color-ink-muted); color: var(--color-ink); }
+.btn-danger { background: var(--color-surface); color: var(--color-danger); border: 1px solid var(--color-danger); }
 .btn-block { display: flex; width: 100%; }
 .btn-row { display: flex; gap: var(--space-3); margin-top: var(--space-5); }
 .btn-row .btn { flex: 1; }
@@ -749,32 +856,32 @@ main {
   bottom: calc(var(--bottom-nav-height) + var(--space-4) + var(--safe-bottom));
   width: 56px; height: 56px;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-primary-dark);
+  background: var(--color-primary);
+  color: var(--color-surface);
   box-shadow: var(--shadow-pop);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 15;
-  border: 2px dashed rgba(255,255,255,0.5);
 }
 .fab svg { width: 26px; height: 26px; }
 .fab:active { transform: scale(0.95); }
 
 /* ---------- Paramètres ---------- */
-.settings-list { list-style: none; padding: 0; margin: 0 0 var(--space-6); background: var(--color-surface); border-radius: var(--radius-m); border: 2px dashed var(--color-line); overflow: hidden; }
+.settings-list { list-style: none; padding: 0; margin: 0 0 var(--space-6); background: var(--color-surface); border-radius: var(--radius-m); border: 1px solid var(--color-line); overflow: hidden; }
 .settings-list li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--space-4);
-  border-bottom: 1px dashed var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 .settings-list li:last-child { border-bottom: none; }
 .settings-list .label { font-weight: 600; }
 .settings-list .sub { font-size: 0.82rem; color: var(--color-ink-muted); margin-top: 2px; }
 .version-tag {
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
   color: var(--color-ink-muted);
   font-size: 0.85rem;
 }
@@ -783,7 +890,7 @@ main {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(59, 42, 30, 0.55);
+  background: rgba(73, 41, 29, 0.5);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -795,7 +902,8 @@ main {
   width: 100%;
   max-width: 640px;
   border-radius: var(--radius-l) var(--radius-l) 0 0;
-  border-top: 3px dashed var(--color-line);
+  border-top: 1px solid var(--color-line);
+  background-image: var(--paper-texture);
   padding: var(--space-5) var(--space-4) calc(var(--space-5) + var(--safe-bottom));
   box-shadow: var(--shadow-pop);
   animation: slideUp 0.2s ease;
@@ -803,7 +911,7 @@ main {
 .modal-sheet.center {
   border-radius: var(--radius-l);
   border-top: none;
-  border: 3px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   margin-bottom: auto;
   margin-top: auto;
 }
@@ -821,7 +929,7 @@ main {
   align-items: center;
   gap: var(--space-2);
   padding: 8px 0;
-  border-bottom: 1px dashed var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 .shopping-li .s-name { flex: 1; min-width: 0; }
 .shopping-li .have-field {
@@ -872,7 +980,7 @@ main {
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
-  border-bottom: 1px dashed var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   text-align: left;
 }
 .recipe-pick-item .placeholder-thumb, .recipe-pick-item img {
@@ -886,8 +994,8 @@ main {
   left: 50%;
   bottom: calc(var(--bottom-nav-height) + var(--space-4) + var(--safe-bottom));
   transform: translateX(-50%);
-  background: var(--color-primary-dark);
-  color: var(--color-surface);
+  background: var(--color-ink);
+  color: var(--color-bg);
   padding: var(--space-3) var(--space-5);
   border-radius: 999px;
   font-size: 0.88rem;
@@ -895,14 +1003,13 @@ main {
   z-index: 200;
   max-width: 90vw;
   text-align: center;
-  border: 2px dashed rgba(251, 243, 228, 0.4);
 }
 
 /* ---------- Utilitaires ---------- */
 .hidden { display: none !important; }
 .spinner {
   width: 18px; height: 18px;
-  border: 2px solid rgba(59, 42, 30, 0.15);
+  border: 2px solid rgba(73, 41, 29, 0.15);
   border-top-color: var(--color-primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -932,16 +1039,17 @@ main {
   margin-bottom: var(--space-4);
   padding: var(--space-3);
   background: var(--color-surface);
-  border: 2px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-m);
 }
 .search-panel .chip-row { margin: var(--space-2) 0 0; padding-bottom: 0; }
 
 .bookcase {
-  background: linear-gradient(180deg, #4A3320 0%, #3A2717 100%);
+  background-color: #49291D;
+  background-image: var(--paper-texture);
   border-radius: var(--radius-m);
   padding: 14px 10px 10px;
-  box-shadow: var(--shadow-pop), inset 0 0 0 4px rgba(0,0,0,0.15);
+  box-shadow: var(--shadow-pop), inset 0 0 0 3px #3A2016;
   margin-bottom: var(--space-5);
 }
 .bookcase.single-shelf { padding-bottom: 14px; }
@@ -957,15 +1065,16 @@ main {
 }
 .shelf-plaque {
   display: inline-block;
-  background: var(--color-accent);
-  color: #3A2717;
+  background: var(--color-sand);
+  color: var(--color-ink);
   font-family: var(--font-display);
+  font-style: italic;
   font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.03em;
-  padding: 4px 18px;
-  border-radius: 999px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 3px 20px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
 }
 
 .shelf-books {
@@ -990,9 +1099,9 @@ main {
   height: 12px;
   border-radius: 2px;
   margin-top: -2px;
-  background-color: #6B4728;
-  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 22px);
-  box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  background-color: #7A4B33;
+  background-image: var(--paper-texture);
+  box-shadow: 0 3px 5px rgba(0,0,0,0.35), inset 0 1px 0 rgba(232,201,166,0.25);
 }
 
 .shelf-empty {
@@ -1001,9 +1110,11 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 130px;
-  color: rgba(251, 243, 228, 0.55);
-  font-size: 0.82rem;
-  font-style: italic;
+  color: rgba(247, 235, 221, 0.7);
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.2rem;
+  font-style: normal;
   text-align: center;
   padding: 0 var(--space-4);
 }
@@ -1028,8 +1139,8 @@ main {
 
 .book-label {
   background: var(--color-surface);
-  border: 1px dashed rgba(59, 42, 30, 0.4);
-  border-radius: 3px;
+  border: 1px solid rgba(73, 41, 29, 0.35);
+  border-radius: 2px;
   padding: 8px 3px;
   writing-mode: vertical-rl;
   text-orientation: mixed;
@@ -1042,7 +1153,8 @@ main {
 }
 .shelf-books.wrap .book-label { max-height: 146px; }
 .book-title {
-  font-family: var(--font-manuscript-body);
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 0.92rem;
   line-height: 1.15;
   color: var(--color-ink);
@@ -1055,11 +1167,11 @@ main {
   width: 50px;
   height: 148px;
   border-radius: 4px;
-  border: 2px dashed rgba(251, 243, 228, 0.4);
+  border: 1px dashed rgba(247, 235, 221, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(251, 243, 228, 0.6);
+  color: rgba(247, 235, 221, 0.7);
 }
 .add-book-spine svg { width: 22px; height: 22px; }
 
@@ -1068,4 +1180,21 @@ main {
   .book-label { max-height: 138px; }
   .shelf-books.wrap .book-spine { width: 78px; height: 190px; }
   .shelf-books.wrap .book-label { max-height: 160px; }
+}
+
+/* Champ texte autonome (hors .field) : étiquettes des paramètres, etc. */
+.repeat-row > input[type=text] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--color-ink);
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
 }

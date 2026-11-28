@@ -2,8 +2,8 @@ import { icon } from "../icons.js";
 import { getAllRecipes, getAllSearchTags, getSetting, setSetting, RECIPE_CATEGORIES } from "../db.js";
 import { escapeHTML } from "../ui.js";
 
-// Palette de tranches de livres, façon fils de laine variés (cf. écusson cosy).
-const SPINE_COLORS = ["#8C3A34", "#5B6B45", "#6B4423", "#3B4B63", "#7A4A61", "#4A5D4E", "#9C5B2E", "#5A3E63"];
+// Palette de tranches de livres : terracotta, sauge et bruns du carnet.
+const SPINE_COLORS = ["#A65D35", "#65734D", "#8A4A28", "#7F8C66", "#B8794F", "#5B6B45", "#C58A5E", "#6E4B3A"];
 
 function spineColorFor(id) {
   let hash = 0;
@@ -87,7 +87,7 @@ async function getStableShelfSizes(platRecipes) {
   return sizes;
 }
 
-export async function renderRecipes(main, { navigate }) {
+export async function renderRecipes(main, { navigate, params = {} }) {
   const [allRecipes, searchTags] = await Promise.all([getAllRecipes(), getAllSearchTags()]);
 
   // Regroupe les recettes par rayon (pour les bibliothèques par catégorie) ;
@@ -106,23 +106,27 @@ export async function renderRecipes(main, { navigate }) {
   if (others.length) categoryTabsList.push({ key: "autre", label: "Autres" });
   if (others.length) byCategory.autre = others;
 
-  let activeCategory = ""; // "" = bibliothèque principale (rayon "Plat" uniquement)
-  let query = "";
+  // Arrivée depuis l'accueil : rayon choisi ("plat" = bibliothèque principale) et/ou recherche.
+  let activeCategory = "";
+  if (params.cat && params.cat !== "plat" && categoryTabsList.some((c) => c.key === params.cat)) {
+    activeCategory = params.cat;
+  }
+  let query = params.q || "";
   let activeTag = null;
 
   main.innerHTML = `
     <div class="shelf-toolbar">
       <div class="chip-row" id="category-tabs">
-        <button class="chip active" data-cat="">Bibliothèque principale</button>
-        ${categoryTabsList.map((c) => `<button class="chip" data-cat="${c.key}">${c.label}</button>`).join("")}
+        <button class="chip ${activeCategory ? "" : "active"}" data-cat="">Bibliothèque principale</button>
+        ${categoryTabsList.map((c) => `<button class="chip ${c.key === activeCategory ? "active" : ""}" data-cat="${c.key}">${c.label}</button>`).join("")}
       </div>
-      <button class="icon-btn" id="toggle-search-btn" style="color:var(--color-primary);" title="Rechercher par ingrédient ou étiquette">
+      <button class="icon-btn" id="toggle-search-btn" title="Rechercher par ingrédient ou étiquette">
         ${icon("search")}
       </button>
     </div>
 
-    <div class="search-panel hidden" id="search-panel">
-      <input class="search-input" type="text" placeholder="Filtrer par nom, ingrédient, étiquette..." id="search-input" />
+    <div class="search-panel ${query ? "" : "hidden"}" id="search-panel">
+      <input class="search-input" type="text" placeholder="Filtrer par nom, ingrédient, étiquette..." id="search-input" value="${escapeHTML(query)}" />
       ${
         searchTags.length
           ? `<div class="chip-row" id="tag-filter-row">

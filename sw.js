@@ -6,7 +6,7 @@
 // publiée : c'est ce qui force la mise à jour du cache et donc
 // la mise à jour de l'app installée sur le téléphone.
 // ============================================================
-const CACHE_VERSION = "1.10.1";
+const CACHE_VERSION = "1.11.0";
 const CACHE_NAME = `foodifoodou-cache-v${CACHE_VERSION}`;
 
 // Les chemins ci-dessous sont relatifs à la position de ce fichier,
@@ -37,7 +37,9 @@ const PRECACHE_URLS = [
   "./icons/apple-touch-icon.png",
   "./fonts/Caveat-Bold.woff2",
   "./fonts/Caveat-SemiBold.woff2",
-  "./fonts/PatrickHand-Regular.woff2",
+  "./fonts/PlayfairDisplay-Variable.woff2",
+  "./fonts/Lato-Regular.woff2",
+  "./fonts/Lato-Bold.woff2",
 ];
 
 self.addEventListener("install", (event) => {
