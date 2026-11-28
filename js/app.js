@@ -22,6 +22,7 @@ const PAGE_TITLES = {
 // Associe chaque page au bouton de la barre basse à mettre en surbrillance
 // (les sous-pages d'une section restent rattachées à son bouton).
 const BOTTOM_NAV_SECTION = {
+  home: "home",
   week: "week",
   recipes: "recipes",
   "recipe-detail": "recipes",
@@ -44,7 +45,10 @@ function ctxFor(params) {
   };
 }
 
+let currentPage = "home";
+
 async function render(page, params) {
+  currentPage = page;
   // En-tête : bouton retour visible partout sauf sur l'accueil.
   // Nécessaire notamment sur iOS, qui n'offre aucun geste système de retour
   // pour une web app installée sur l'écran d'accueil.
@@ -107,7 +111,14 @@ async function confirmExit() {
 backBtn.addEventListener("click", () => routerBack());
 
 bottomNavEl.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
-  btn.addEventListener("click", () => routerNavigate(btn.dataset.go));
+  btn.addEventListener("click", () => {
+    // Déjà sur la section : on ne ré-empile pas la même page dans l'historique.
+    if (BOTTOM_NAV_SECTION[currentPage] === btn.dataset.go && currentPage === btn.dataset.go) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    routerNavigate(btn.dataset.go);
+  });
 });
 
 initRouter({ render, confirmExit });

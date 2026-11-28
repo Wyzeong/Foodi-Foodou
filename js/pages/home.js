@@ -63,36 +63,8 @@ export async function renderHome(main, { navigate }) {
            </div>`
         : ""
     }
-
-    <div class="section-heading"><h2>Mon carnet</h2><span class="hand">tout est là</span></div>
-    <div class="tile-grid">
-      <button class="tile" data-go="week">
-        <span class="tile-icon">${icon("calendar")}</span>
-        <span class="tile-text">
-          <h2>Menu de la semaine</h2>
-          <p>Organiser les repas jour par jour</p>
-        </span>
-      </button>
-      <button class="tile" data-go="recipes">
-        <span class="tile-icon">${icon("book")}</span>
-        <span class="tile-text">
-          <h2>Trouver une recette</h2>
-          <p>La bibliothèque, par rayon ou par étiquette</p>
-        </span>
-      </button>
-      <button class="tile" data-go="settings">
-        <span class="tile-icon">${icon("settings")}</span>
-        <span class="tile-text">
-          <h2>Paramètres</h2>
-          <p>Sauvegarde, étiquettes, version</p>
-        </span>
-      </button>
-    </div>
   `;
 
-  main.querySelectorAll("[data-go]").forEach((btn) => {
-    btn.addEventListener("click", () => navigate(btn.dataset.go));
-  });
   main.querySelectorAll(".home-cat").forEach((btn) => {
     btn.addEventListener("click", () => navigate("recipes", { cat: btn.dataset.cat }));
   });
